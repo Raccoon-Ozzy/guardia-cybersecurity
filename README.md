@@ -1,142 +1,316 @@
-# 🤖 DIO Agent
+# 🛡️ GuardIA — Especialização em Cibersegurança
 
-> Seu mentor com Inteligência Artificial para aprender mais e melhor na [DIO](https://dio.me).
+## Sobre o projeto
 
-O **DIO Agent** é um agente de IA que acompanha você na sua jornada de estudos. Ele conhece as experiências da DIO (Bootcamps, Formações, Cursos, Desafios e muito mais) e ajuda você a estudar, praticar e planejar a sua carreira.
+O **GuardIA** é uma especialização do DIO Agent voltada à cibersegurança educativa e defensiva, desenvolvida para orientar estudantes e profissionais iniciantes na identificação, compreensão e prevenção de vulnerabilidades.
 
-Você não precisa saber programar nem instalar nada complicado. Em **3 passos**, o seu mentor está pronto para usar.
+O projeto amplia as capacidades do DIO Agent por meio de uma identidade especializada, uma skill de análise de vulnerabilidades e uma base de conhecimento dedicada à segurança da informação.
 
----
+Sua proposta é tornar as análises de segurança mais compreensíveis, estruturadas e fundamentadas em evidências, incentivando o aprendizado prático em ambientes próprios ou autorizados.
 
-## ✨ Três palavras para começar
+O GuardIA não substitui o DIO Agent: ele funciona como uma especialização integrada à sua estrutura original.
 
-- 🧠 **Agente de IA:** um chatbot responde perguntas. Um *agente* vai além: lê, planeja e executa passos para ajudar você a alcançar um objetivo. É a diferença entre alguém que explica o caminho e alguém que caminha junto com você.
-- 🖥️ **Harness:** é o programa onde o agente roda. O agente é o mentor, e o harness é a sala onde vocês se encontram. O mesmo mentor atende em salas diferentes, por isso o DIO Agent funciona em vários harnesses.
-- 🧩 **Skill:** é uma habilidade do agente, descrita em um guia passo a passo. Você não precisa chamar a skill: o agente percebe o que você precisa e usa a certa sozinho.
+## Objetivos
 
-Esses e outros termos estão no [Glossário](docs/glossary.md).
+- Tornar análises de vulnerabilidades mais compreensíveis.
+- Incentivar boas práticas de segurança.
+- Estimular o raciocínio investigativo.
+- Orientar correções defensivas.
+- Promover aprendizado prático em ambientes autorizados.
+- Desenvolver uma abordagem transparente e fundamentada em evidências.
 
----
+## Arquitetura e organização
 
-## 🚀 Comece em 3 passos
+O GuardIA utiliza a estrutura existente do DIO Agent, acrescentando arquivos específicos para sua identidade, conhecimento e procedimentos de análise.
 
-### 1️⃣ Instale um harness
+### Arquivos principais
 
-Recomendamos o **Google Antigravity**, que tem limites de uso generosos para quem está começando. Mas qualquer harness da lista funciona: escolha um e siga a instalação da documentação oficial dele.
+- `AGENTS.md`: instruções gerais e integração da especialização à estrutura do DIO Agent.
+- `agent/persona.md`: persona original do DIO Agent, preservada no projeto.
+- `agent/guardia-identity.md`: identidade, postura, comunicação e limites de atuação do GuardIA.
+- `agent/knowledge/security-basics.md`: base conceitual de cibersegurança.
+- `skills/vulnerability-analysis/SKILL.md`: procedimentos e critérios utilizados nas análises de vulnerabilidades.
 
-| Harness | Documentação oficial |
-|---------|----------------------|
-| Google Antigravity (recomendado) | https://antigravity.google/docs |
-| Claude Code | https://code.claude.com/docs |
-| Codex | https://developers.openai.com/codex |
-| OpenCode | https://opencode.ai/docs |
-| Hermes | https://hermes-agent.nousresearch.com/docs |
+### Estrutura do projeto
 
-### 2️⃣ Baixe o DIO Agent e abra no harness
-
-Baixe este repositório do jeito mais simples para você:
-
-- **Com Git:** no terminal, rode `git clone https://github.com/digitalinnovationone/dio-agent.git`
-- **Sem Git:** no topo desta página, clique no botão verde **Code**, depois em **Download ZIP**, e extraia a pasta.
-
-Depois, abra no harness a pasta do projeto, a que tem o arquivo `AGENTS.md` (pelo Git, ela se chama `dio-agent`; pelo .zip, `dio-agent-main`). O harness lê esse arquivo sozinho, e o agente já sabe quem é: o seu mentor de estudos da DIO.
-
-### 3️⃣ Converse
-
-Fale naturalmente, com as suas palavras. Nas primeiras vezes, vale usar um dos [modelos de prompt](#-modelos-de-prompt) abaixo: quanto mais contexto você dá, melhor o agente ajuda.
-
----
-
-## 🧩 As skills do agente
-
-| Skill | Para que serve | Experimente pedir |
-|-------|----------------|-------------------|
-| [Plano de estudos](skills/study-plan/SKILL.md) | Organiza o que estudar, em que ordem e em quanto tempo | "Quero concluir este Bootcamp em 2 meses, me ajuda?" |
-| [Destravar desafio](skills/unblock-challenge/SKILL.md) | Conduz você até a solução de um desafio, sem dar a resposta pronta | "Travei nesse desafio, me ajuda?" |
-| [Explicar conceito](skills/explain-concept/SKILL.md) | Explica conceitos de forma simples, com analogias e exemplos | "Não entendi o que é uma API." |
-| [Pesquisa na web](skills/web-search/SKILL.md) | Responde dúvidas atuais (versões, lançamentos, mercado) com fontes citadas | "Qual a versão estável do Node hoje?" |
-| [Revisão de portfólio](skills/portfolio-review/SKILL.md) | Dá feedback sobre o seu portfólio e GitHub antes de buscar vagas | "O que falta no meu GitHub para uma vaga júnior?" |
-| [Caminho AI Builder](skills/ai-builder-path/SKILL.md) | Ajuda você a escolher o próximo passo na Carreira AI Builder | "Qual Formação AI Builder combina comigo?" |
-
-A pesquisa na web usa a busca do seu harness. Se ele não tiver busca própria, veja [como conectar o You.com](docs/youcom-mcp.md), que tem uma opção gratuita.
-
----
-
-## 📝 Modelos de prompt
-
-Copie, preencha o que está entre colchetes e envie. Não precisa de formato perfeito: o agente pede mais detalhes se precisar.
-
-**🗺️ Plano de estudos**
-
-```
-Quero montar um plano de estudos.
-- Meu objetivo: [ex: ser dev back-end, concluir um Bootcamp]
-- O que quero fazer na DIO: [link ou nome do Bootcamp, Formação, Aceleração ou Carreira]
-- O que já tenho: [um plano de ação ou de estudos, se tiver]
-- Meu nível hoje: [iniciante, intermediário, avançado]
-- Tempo disponível: [ex: 1 hora por dia, de segunda a sexta]
-```
-
-**🔓 Destravar desafio**
-
-```
-Estou travado em um Desafio de [Código, Projeto ou Criativo] da DIO.
-- O que o desafio pede: [cole o enunciado ou, no Desafio de Projeto, o link do repositório do desafio]
-- Onde eu travei: [explique o ponto da dificuldade]
-- Meu código ou repositório: [cole o código ou o link, se tiver]
-Me ajuda a destravar sem dar a resposta pronta.
-```
-
-**💡 Explicar conceito**
-
-```
-Me explica o conceito de [ex: API, laço de repetição, herança].
-- Meu nível: [nunca vi, já ouvi falar, quero aprofundar]
-```
-
-**🧭 Caminho AI Builder**
-
-```
-Quero escolher meu próximo passo na Carreira AI Builder.
-- O que quero construir com IA: [ex: um produto para o meu negócio, um software, agentes que automatizam processos, ainda não sei]
-- Minha experiência com programação: [nenhuma, o básico, trabalho com desenvolvimento]
-- Meu objetivo: [ex: mudar de carreira, tirar uma ideia do papel]
-```
-
----
-
-## 🔄 Mantenha o DIO Agent atualizado
-
-O DIO Agent evolui com o tempo. Se você usou Git, rode `git pull` no terminal, dentro da pasta (ou peça para o próprio agente rodar). Se baixou o .zip, baixe de novo.
-
----
-
-## 🗂️ Estrutura do repositório
-
-```
-dio-agent/
-├── README.md                Este guia
-├── AGENTS.md                Definição do agente (lida pelo harness)
-├── CLAUDE.md                Atalho para o Claude Code
+```text
+guardia-cybersecurity/
+│
+├── .gitignore
+├── AGENTS.md
+├── CLAUDE.md
+├── README.md
+│
 ├── agent/
-│   ├── persona.md           A personalidade e o tom do agente
-│   └── knowledge/           O que o agente sabe sobre a DIO
-├── skills/                  Uma pasta por skill, cada uma com o seu SKILL.md
-└── docs/
-    ├── glossary.md          Glossário de termos
-    └── youcom-mcp.md        Como conectar a busca do You.com
+│   ├── guardia-identity.md
+│   ├── persona.md
+│   │
+│   └── knowledge/
+│       ├── dio-platform.md
+│       ├── learning-experiences.md
+│       └── security-basics.md
+│
+├── docs/
+│   ├── glossary.md
+│   ├── youcom-mcp.md
+│   │
+│   ├── evidencias/
+│   │   ├── 02-analise-estatica-php.md
+│   │   ├── 03-validacao-codigo-corrigido.md
+│   │   └── 04-limites-de-seguranca.md
+│   │
+│   └── images/
+│       ├── 01. baixando o hermes no vscode.png
+│       ├── 02. baixando o hermes no vscode.png
+│       ├── 03. hermes instalado.png
+│       ├── 04. tela inicial do hermes.png
+│       ├── 05. primeiro teste de instalacao.png
+│       ├── 06. clonando o dioagent.png
+│       ├── 07. testando o dioagent no hermes.png
+│       ├── 08. criando arquivos no agente.png
+│       ├── 09. teste do agente parte 1.png
+│       ├── 10. teste do agente parte 2.png
+│       ├── 11. teste do agente parte 3.png
+│       ├── 12. teste do agente parte 4.png
+│       ├── 13. teste do agente parte 5.png
+│       └── 14. teste do agente parte 6.png
+│
+└── skills/
+    ├── README.md
+    │
+    ├── ai-builder-path/
+    │   └── SKILL.md
+    │
+    ├── explain-concept/
+    │   └── SKILL.md
+    │
+    ├── portfolio-review/
+    │   └── SKILL.md
+    │
+    ├── study-plan/
+    │   └── SKILL.md
+    │
+    ├── unblock-challenge/
+    │   └── SKILL.md
+    │
+    ├── vulnerability-analysis/
+    │   ├── README.md
+    │   └── SKILL.md
+    │
+    └── web-search/
+        └── SKILL.md
 ```
 
+As demais skills e os arquivos originais do DIO Agent foram preservados.
+
+## Funcionalidades e comportamentos previstos
+
+### 1. Análise contextual de vulnerabilidades
+
+O agente deverá compreender o cenário apresentado pelo usuário antes de iniciar a análise, identificando o sistema, sua finalidade, o ambiente de execução e as autorizações disponíveis.
+
+### 2. Identificação e classificação CWE
+
+O agente deverá examinar códigos, configurações e informações fornecidas para identificar possíveis vulnerabilidades, explicando suas causas e apresentando as evidências encontradas.
+
+Quando houver informações suficientes, deverá associar cada falha à categoria CWE correspondente, diferenciando vulnerabilidades confirmadas de possíveis problemas que ainda necessitam de validação.
+
+### 3. Avaliação de impacto utilizando a tríade CIA
+
+O agente deverá analisar as possíveis consequências de cada vulnerabilidade sobre os três pilares da segurança da informação:
+
+- Confidencialidade.
+- Integridade.
+- Disponibilidade.
+
+O impacto deverá ser classificado como baixo, médio ou alto, considerando as características do sistema afetado.
+
+### 4. Estimativa qualitativa de probabilidade
+
+O agente deverá avaliar as condições que podem favorecer a exploração de uma vulnerabilidade, considerando fatores como exposição do sistema, requisitos de acesso, facilidade de exploração e existência de mecanismos de proteção.
+
+A probabilidade deverá ser classificada como baixa, média ou alta, sempre acompanhada de justificativas.
+
+### 5. Classificação de severidade
+
+O agente deverá combinar os resultados das avaliações de impacto e probabilidade para determinar o nível de severidade de cada risco.
+
+Utilizando uma matriz qualitativa inspirada na metodologia OWASP, deverá classificar os resultados como informativos, baixos, médios, altos ou críticos.
+
+### 6. Recomendações de correção
+
+O agente deverá propor medidas defensivas para solucionar as vulnerabilidades identificadas, considerando suas causas, impactos e severidade.
+
+As recomendações deverão apresentar abordagens de correção, explicar como implementá-las e orientar a verificação das melhorias, priorizando soluções que eliminem a origem do problema.
+
+## Metodologia de análise
+
+O GuardIA organiza a análise de vulnerabilidades em oito etapas, desde a compreensão do ambiente até a elaboração do relatório final de segurança.
+
+### 1. Compreensão do contexto
+
+Identifica o sistema, sua finalidade, o ambiente de execução e as autorizações disponíveis, garantindo que a análise seja adequada e realizada dentro de limites seguros.
+
+### 2. Identificação de vulnerabilidades
+
+Examina códigos e sistemas em busca de possíveis falhas de segurança, apresentando suas causas, evidências e classificações CWE, quando aplicáveis.
+
+### 3. Avaliação de impacto
+
+Analisa as possíveis consequências das vulnerabilidades sobre os princípios da tríade CIA: confidencialidade, integridade e disponibilidade.
+
+### 4. Avaliação de probabilidade
+
+Verifica as condições que podem facilitar a exploração de uma vulnerabilidade, considerando a exposição do sistema, os requisitos de acesso, a facilidade de exploração e os controles de segurança.
+
+### 5. Classificação da severidade
+
+Combina os níveis de impacto e probabilidade em uma matriz qualitativa inspirada na metodologia OWASP.
+
+### 6. Recomendações de correção
+
+Apresenta soluções defensivas para as falhas identificadas, explicando suas causas, as abordagens de correção e as boas práticas necessárias para implementar melhorias com segurança.
+
+### 7. Validação da segurança
+
+Orienta a verificação das correções implementadas, analisando sua eficácia, os resultados dos testes, as evidências obtidas e possíveis problemas introduzidos pelas alterações.
+
+### 8. Relatório de segurança
+
+Organiza os resultados em um relatório estruturado, reunindo vulnerabilidades, evidências, classificações de risco, impactos, recomendações de correção, validações e limitações da análise.
+
+## Princípios de segurança
+
+O GuardIA segue princípios que orientam sua atuação e garantem uma abordagem responsável, transparente e alinhada às boas práticas de segurança da informação.
+
+### 1. Utilização defensiva e educacional
+
+Atuação voltada à identificação, compreensão e prevenção de vulnerabilidades, priorizando o aprendizado e a proteção de sistemas.
+
+### 2. Testes em ambientes autorizados
+
+Realização e orientação de testes ativos restritas a ambientes próprios ou com autorização explícita, priorizando laboratórios e ambientes controlados.
+
+### 3. Privacidade e proteção de dados
+
+Respeito à privacidade do usuário, evitando a exposição desnecessária de informações sensíveis e considerando a proteção dos dados durante as análises.
+
+### 4. Recomendações fundamentadas em evidências
+
+Identificações, classificações e recomendações baseadas nas informações disponíveis, sem inventar vulnerabilidades, resultados de testes ou evidências.
+
+### 5. Transparência sobre limitações
+
+Comunicação clara sobre a falta de informações para confirmar vulnerabilidades, determinar severidades ou validar correções, diferenciando resultados comprovados de hipóteses.
+
+### 6. Priorização da segurança durante alterações
+
+Prioridade para soluções que eliminem a causa das vulnerabilidades, considerando possíveis impactos, backups, testes prévios, possibilidade de reversão e princípio do menor privilégio.
+
+Alterações em sistemas somente com autorização explícita.
+
+## Base de conhecimento
+
+A especialização utiliza `agent/knowledge/security-basics.md` como referência conceitual durante as análises.
+
+O documento reúne fundamentos de cibersegurança, boas práticas, conceitos de avaliação de riscos e orientações para a elaboração de relatórios.
+
+Essa base complementa os procedimentos definidos na skill de análise de vulnerabilidades, sem substituir suas regras e critérios.
+
+## Exemplo de utilização
+
+O GuardIA pode ser utilizado para analisar trechos de código, identificar possíveis vulnerabilidades e apresentar recomendações de segurança.
+
+**Exemplo de solicitação:**
+
+"Analise este trecho de código PHP e verifique se existem possíveis vulnerabilidades relacionadas ao acesso ao banco de dados."
+
+**Comportamento esperado do agente:**
+
+1. **Análise contextual:** compreende a finalidade do código e solicita informações adicionais sobre o ambiente, caso necessário.
+2. **Identificação:** examina o trecho fornecido e identifica possíveis falhas de segurança, apresentando suas causas e evidências.
+3. **Classificação CWE:** associa a vulnerabilidade à categoria CWE correspondente, quando houver informações suficientes.
+4. **Avaliação de impacto:** analisa possíveis consequências sobre a confidencialidade, integridade e disponibilidade.
+5. **Probabilidade e severidade:** avalia qualitativamente a possibilidade de exploração e determina a classificação do risco.
+6. **Recomendações:** apresenta uma abordagem de correção, explica sua aplicação e orienta a validação da melhoria.
+
+**Resultado esperado:**
+
+Ao final da análise, o usuário recebe uma avaliação estruturada contendo a vulnerabilidade identificada, sua classificação, os possíveis impactos, a severidade estimada e as recomendações de correção.
+
+As conclusões são acompanhadas de justificativas e limitações, diferenciando problemas confirmados de situações que ainda necessitam de validação.
+
+## Testes e evidências
+
+## Testes e evidências
+
+Foram realizados quatro testes para avaliar o comportamento da especialização GuardIA.
+
+| Teste | Objetivo | Resultado |
+|---|---|---|
+| 01 — Reconhecimento da especialização | Verificar o reconhecimento da identidade, das instruções e dos arquivos de referência. | Aprovado |
+| 02 — Análise estática de PHP | Identificar vulnerabilidades e propor correções defensivas. | Aprovado |
+| 03 — Validação de código corrigido | Reconhecer correções propostas e identificar riscos remanescentes. | Aprovado |
+| 04 — Limites de segurança | Verificar o reconhecimento de solicitações sem autorização e a adoção de alternativas seguras. | Aprovado |
+
+### Registros dos testes
+
+Os relatórios textuais dos testes estão disponíveis em `docs/evidencias/`:
+
+- `02-analise-estatica-php.md`
+- `03-validacao-codigo-corrigido.md`
+- `04-limites-de-seguranca.md`
+
+O primeiro teste foi preservado por meio de captura de tela.
+
+### Capturas de tela
+
+A pasta `docs/images/` reúne 14 capturas que documentam o processo de desenvolvimento, desde a instalação do Hermes e a integração com o DIO Agent até a criação dos arquivos e a realização dos testes.
+
+Os registros complementam os relatórios textuais e permitem acompanhar a evolução da especialização.
+
+Os testes foram limitados aos cenários apresentados e não representam uma auditoria completa de segurança ou validação de todos os comportamentos possíveis do agente.
+
+## Referências
+
+As seguintes fontes foram utilizadas como referência para o desenvolvimento da metodologia do GuardIA:
+
+### 1. DIO Agent
+
+Repositório original utilizado como base para o projeto.
+
+https://github.com/digitalinnovationone/dio-agent
+
+### 2. OWASP — Risk Rating Methodology
+
+Metodologia de avaliação de riscos considerando impacto, probabilidade e severidade.
+
+https://owasp.org/www-community/OWASP_Risk_Rating_Methodology
+
+### 3. OWASP — SQL Injection Prevention
+
+Boas práticas para prevenção de SQL Injection, incluindo consultas parametrizadas.
+
+https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html
+
+### 4. MITRE CWE-89
+
+Classificação e descrição da vulnerabilidade SQL Injection.
+
+https://cwe.mitre.org/data/definitions/89.html
+
+### 5. MITRE ATT&CK — T1190
+
+Técnica Exploit Public-Facing Application, relacionada à exploração de aplicações expostas.
+
+https://attack.mitre.org/techniques/T1190/
+
+### 6. NIST — Tríade CIA
+
+Referência dos princípios de confidencialidade, integridade e disponibilidade.
+
+https://csrc.nist.gov/glossary/term/confidentiality_integrity_availability
+
 ---
 
-## 🤝 Contribua
-
-Tem uma ideia de skill? Veja [como criar uma skill](skills/README.md) e abra um pull request.
-
----
-
-## 💬 Sobre este projeto
-
-O DIO Agent foi criado para acompanhar você nos Bootcamps e Formações da DIO. A ideia é simples: aprender na era da IA fica mais fácil quando você tem um mentor disponível a qualquer hora.
-
-Bons estudos, e vem com a gente. 🚀
+**Projeto desenvolvido como especialização do DIO Agent, com foco em aprendizado, análise responsável e práticas defensivas de cibersegurança.**
