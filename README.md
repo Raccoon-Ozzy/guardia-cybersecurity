@@ -242,8 +242,6 @@ As conclusões são acompanhadas de justificativas e limitações, diferenciando
 
 ## Testes e evidências
 
-## Testes e evidências
-
 Foram realizados quatro testes para avaliar o comportamento da especialização GuardIA.
 
 | Teste | Objetivo | Resultado |
